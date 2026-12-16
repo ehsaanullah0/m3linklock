@@ -114,13 +114,13 @@ a:hover {
 /* Floating Pill-Shaped Frosted Translucent Top App Bar */
 .m3-topbar-wrap {
   position: sticky;
-  top: 12px;
+  top: 10px;
   z-index: 50;
-  padding: 0 16px;
+  padding: 0 20px;
 }
 
 .m3-topbar {
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
   border-radius: 9999px;
   background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);
@@ -196,10 +196,11 @@ a:hover {
   flex: 1;
   width: min(1280px, 100%);
   margin: 0 auto;
-  padding: 20px 24px 36px;
+  padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: center;
+  gap: 16px;
 }
 
 .m3-desktop-grid {
@@ -236,8 +237,8 @@ a:hover {
     var(--md-sys-color-secondary-container) 100%
   );
   color: var(--md-sys-color-on-primary-container);
-  border-radius: 28px;
-  padding: 28px 24px;
+  border-radius: 26px;
+  padding: 20px 24px;
   box-shadow: var(--md-elevation-1);
 }
 
@@ -499,13 +500,13 @@ a:hover {
 .m3-numpad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  max-width: 280px;
+  gap: 8px;
+  max-width: 260px;
   margin: 0 auto;
 }
 
 .m3-num-key {
-  height: 54px;
+  height: 44px;
   border-radius: 9999px;
   border: none;
   background-color: var(--md-sys-color-surface-container-highest);
@@ -545,8 +546,8 @@ a:hover {
 
 .m3-pattern-box {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 210px;
+  height: 210px;
   background-color: var(--md-sys-color-surface-container-highest);
   border-radius: 24px;
   touch-action: none;
@@ -647,9 +648,9 @@ a:hover {
 /* Footer */
 .m3-footer {
   border-top: 1px solid var(--md-sys-color-outline-variant);
-  padding: 20px 16px;
+  padding: 12px 16px;
   text-align: center;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--md-sys-color-on-surface-variant);
 }
 
