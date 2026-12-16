@@ -154,6 +154,17 @@
         <input class="m3-input" type="password" id="confirm-password" placeholder="Re-enter password" />
       </div>
 
+      <div class="m3-btn-row" style="margin-bottom: 16px; font-size: 0.88rem; color: var(--md-sys-color-on-surface-variant);">
+        <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" id="iv" checked onclick="onIvCheck(this)" />
+          Randomize IV
+        </label>
+        <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input type="checkbox" id="salt" checked />
+          Randomize Salt
+        </label>
+      </div>
+
       <button id="encrypt" class="m3-btn m3-btn-filled m3-btn-block" type="button" onclick="onEncrypt()">
         Encrypt Link
       </button>
@@ -170,6 +181,7 @@
         <div class="m3-btn-row">
           <button id="copy" class="m3-btn m3-btn-filled" type="button" onclick="onCopy('output')">Copy Link</button>
           <a href="" id="open" target="_blank" class="m3-btn m3-btn-tonal">Open in New Tab</a>
+          <a href="" id="bookmark" target="_blank" class="m3-btn m3-btn-outlined">Hidden Bookmark</a>
         </div>
         <p class="alert" id="copy-alert">Copied to clipboard</p>
       </section>
