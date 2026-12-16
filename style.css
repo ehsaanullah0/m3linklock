@@ -674,35 +674,49 @@ a:hover {
 }
 
 @media (max-width: 859px) {
+  .m3-topbar-wrap {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+  }
+
   .m3-topbar {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-radius: 0;
+    border-radius: 9999px;
+    padding: 4px 8px;
   }
 
   .m3-topbar-inner {
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    align-items: stretch;
+    gap: 0;
     padding: 0;
   }
 
   .m3-dev-chip {
-    box-shadow: var(--md-elevation-2);
+    width: 100%;
+    justify-content: flex-start;
+    background-color: transparent;
+    padding: 4px 8px 4px 4px;
   }
 
   .m3-nav-actions {
-    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 78%, transparent);
+    position: fixed;
+    top: 76px;
+    left: 16px;
+    right: 16px;
+    z-index: 49;
+    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 82%, transparent);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
     border-radius: 9999px;
     padding: 6px 10px;
     justify-content: center;
-    box-shadow: var(--md-elevation-1);
+    box-shadow: var(--md-elevation-2);
+  }
+
+  .m3-main {
+    padding-top: 64px;
   }
 }
 
