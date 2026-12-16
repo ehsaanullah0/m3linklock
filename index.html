@@ -49,13 +49,21 @@
 
     <!-- Unlock / Input Page -->
     <section class="form" style="display: none">
-      <div class="m3-hero" style="margin-bottom: 20px;">
-        <span class="m3-hero-badge">Unlock Link Mode</span>
-        <h1>Enter Key to Unlock</h1>
-        <p>This link is protected with client-side AES-256-GCM encryption. Choose Password, PIN, or Pattern below.</p>
-      </div>
+      <div class="m3-desktop-grid">
+        <div class="m3-hero" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+          <div>
+            <span class="m3-hero-badge">Unlock Link Mode</span>
+            <h1>Enter Key to Unlock</h1>
+            <p>This link is protected with client-side AES-256-GCM encryption. Your key never leaves your browser—choose Password, PIN, or Pattern to decrypt.</p>
+          </div>
+          <div class="m3-btn-row" style="gap: 8px;">
+            <span class="m3-hero-badge" style="margin: 0;">AES-256-GCM</span>
+            <span class="m3-hero-badge" style="margin: 0;">PBKDF2</span>
+            <span class="m3-hero-badge" style="margin: 0;">Zero Server</span>
+          </div>
+        </div>
 
-      <div class="m3-card">
+        <div class="m3-card">
         <p id="hint" class="m3-hint-pill"></p>
 
         <div id="auth-picker">
@@ -115,9 +123,10 @@
           </div>
         </div>
 
-        <button id="unlockbutton" class="m3-btn m3-btn-filled m3-btn-block" type="button">
+        <button id="unlockbutton" class="m3-btn m3-btn-filled m3-btn-block" type="button" style="padding: 15px 24px; font-size: 1rem;">
           Unlock Link
         </button>
+        </div>
       </div>
     </section>
 

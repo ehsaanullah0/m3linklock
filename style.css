@@ -195,9 +195,9 @@ a:hover {
 .m3-main {
   flex: 1;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 20px 48px;
+  padding: 20px 20px 36px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -207,12 +207,12 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 860px) {
   .m3-desktop-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 0.95fr 1.05fr;
     gap: 24px;
   }
 }
