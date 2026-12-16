@@ -679,30 +679,16 @@ a:hover {
 
 @media (max-width: 859px) {
   .m3-topbar-wrap {
-    position: static;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .m3-topbar {
     position: sticky;
     top: 10px;
     z-index: 50;
-    border-radius: 9999px;
-    background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 78%, transparent);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
-    box-shadow: var(--md-elevation-2);
+    width: min(1280px, calc(100% - 32px));
+    margin: 10px auto 0;
     padding: 6px 12px 6px 8px;
+  }
+
+  .m3-topbar {
+    width: 100%;
   }
 
   .m3-dev-chip {
@@ -714,8 +700,10 @@ a:hover {
 
   .m3-nav-actions {
     position: static;
+    width: 100%;
     justify-content: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .m3-nav-actions .m3-btn-outlined,
@@ -727,7 +715,8 @@ a:hover {
   }
 
   .m3-main {
-    padding-top: 12px;
+    padding: 16px 16px 24px;
+    gap: 16px;
   }
 }
 

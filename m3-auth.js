@@ -205,4 +205,26 @@
 
     setMode("pin");
   };
+
+  // --- Responsive Nav Placement (below Hero on mobile/tablet, inside Topbar on desktop) ---
+  function relocateNav() {
+    const nav = document.querySelector(".m3-nav-actions");
+    const topbarWrap = document.querySelector(".m3-topbar-wrap");
+    const hero = document.querySelector(".m3-hero");
+    if (!nav || !topbarWrap || !hero) return;
+
+    if (window.innerWidth <= 859) {
+      if (hero.nextElementSibling !== nav) {
+        hero.insertAdjacentElement("afterend", nav);
+      }
+    } else {
+      if (nav.parentElement !== topbarWrap) {
+        topbarWrap.appendChild(nav);
+      }
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", relocateNav);
+  window.addEventListener("load", relocateNav);
+  window.addEventListener("resize", relocateNav);
 })();
