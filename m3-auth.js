@@ -227,4 +227,22 @@
   window.addEventListener("DOMContentLoaded", relocateNav);
   window.addEventListener("load", relocateNav);
   window.addEventListener("resize", relocateNav);
+
+  // --- Auto-hide Topbar on Scroll ---
+  let lastScrollY = window.scrollY || 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const topbar = document.querySelector(".m3-topbar-wrap");
+      if (!topbar) return;
+      const currentY = window.scrollY || 0;
+      if (currentY > 60 && currentY > lastScrollY) {
+        topbar.classList.add("m3-topbar-hidden");
+      } else {
+        topbar.classList.remove("m3-topbar-hidden");
+      }
+      lastScrollY = currentY;
+    },
+    { passive: true }
+  );
 })();
