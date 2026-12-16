@@ -117,9 +117,6 @@ async function onEncrypt() {
   document.querySelector("#output").value = output;
   highlight("output");
 
-  // Adjust "Hidden Bookmark" link
-  document.querySelector("#bookmark").href = new URL(`../hidden/#${encrypted}`, window.location.href).href;
-
   // Adjust "Open in New Tab" link
   document.querySelector("#open").href = output;
 
