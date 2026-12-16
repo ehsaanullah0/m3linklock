@@ -210,6 +210,18 @@ a:hover {
   align-items: stretch;
 }
 
+.m3-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.m3-stack > .m3-card-tonal:last-child,
+.m3-stack > .m3-hero:last-child {
+  flex: 1;
+}
+
 @media (min-width: 860px) {
   .m3-desktop-grid {
     grid-template-columns: 0.95fr 1.05fr;

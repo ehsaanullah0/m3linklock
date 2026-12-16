@@ -203,6 +203,6 @@
       });
     }
 
-    setMode("password");
+    setMode("pin");
   };
 })();
