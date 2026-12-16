@@ -1,0 +1,17 @@
+{
+  "name": "M3LinkLock",
+  "short_name": "M3LinkLock",
+  "description": "Password protect links using AES-256-GCM in the browser.",
+  "start_url": "./create/",
+  "display": "standalone",
+  "theme_color": "#6750A4",
+  "background_color": "#141218",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
