@@ -25,6 +25,10 @@ function main() {
 
     // Try to get page data from the URL if possible
     const hash = window.location.hash.slice(1);
+    if (hash.length > MAX_PAYLOAD_BYTES) {
+      error("The link payload exceeds the maximum allowed size.");
+      return;
+    }
     let params;
     try {
       params = JSON.parse(b64.decode(hash));
@@ -33,8 +37,13 @@ function main() {
       return;
     }
 
+    if (!params || typeof params !== "object" || Array.isArray(params)) {
+      error("The link appears corrupted.");
+      return;
+    }
+
     // Check that all required parameters encoded in the URL are present
-    if (!("v" in params && "e" in params)) {
+    if (!("v" in params && "e" in params) || typeof params["v"] !== "string" || typeof params["e"] !== "string") {
       error("The link appears corrupted. The encoded URL is missing necessary parameters.");
       return;
     }
@@ -48,9 +57,27 @@ function main() {
     const api = apiVersions[params["v"]];
 
     // Get values for decryption
-    const encrypted = b64.base64ToBinary(params["e"]);
-    const salt = "s" in params ? b64.base64ToBinary(params["s"]) : null;
-    const iv = "i" in params ? b64.base64ToBinary(params["i"]) : null;
+    let encrypted, salt, iv, iterations;
+    try {
+      encrypted = b64.base64ToBinary(params["e"]);
+      salt = "s" in params ? b64.base64ToBinary(params["s"]) : null;
+      iv = "i" in params ? b64.base64ToBinary(params["i"]) : null;
+      if (params["v"] === "0.0.2") {
+        if (params["alg"] !== "AES-256-GCM" || params["kdf"] !== "PBKDF2-SHA256") {
+          error("Unsupported or tampered encryption algorithm.");
+          return;
+        }
+        iterations = params["iter"];
+        api.validateKdfParams(iterations);
+        if (!(salt instanceof Uint8Array) || salt.byteLength !== 16 || !(iv instanceof Uint8Array) || iv.byteLength !== 12) {
+          error("Invalid salt or initialization vector.");
+          return;
+        }
+      }
+    } catch {
+      error("The link appears corrupted or has invalid cryptographic parameters.");
+      return;
+    }
 
     let hint, password;
     if ("h" in params) {
@@ -71,43 +98,39 @@ function main() {
       // Decrypt and redirect if possible
       let url;
       try {
-        url = await api.decrypt(encrypted, password, salt, iv);
+        url = params["v"] === "0.0.2"
+          ? await api.decrypt(encrypted, password, salt, iv, iterations)
+          : await api.decrypt(encrypted, password, salt, iv);
       } catch {
-        // Password is incorrect.
-        error("Password is incorrect.");
+        // Password is incorrect or authentication failed.
+        error("Unable to decrypt. Check your key or link integrity.");
 
         // Set the "decrypt without redirect" URL appropriately
-        document.querySelector("#no-redirect").href =
-          `https://jstrieb.github.io/link-lock/decrypt/#${hash}`;
+        document.querySelector("#no-redirect").href = `./decrypt/#${hash}`;
 
         // Set the "create hidden bookmark" URL appropriately
-        document.querySelector("#hidden").href =
-          `https://jstrieb.github.io/link-lock/hidden/#${hash}`;
+        document.querySelector("#hidden").href = `./hidden/#${hash}`;
         return;
       }
 
       try {
-        // Extra check to make sure the URL is valid. Probably shouldn't fail.
+        if (/[\x00-\x1f\x7f]/.test(url)) {
+          error("The decrypted URL contains invalid control characters.");
+          return;
+        }
         let urlObj = new URL(url);
 
-        // Prevent XSS by making sure only HTTP URLs are used. Also allow magnet
-        // links for password-protected torrents.
-        if (!(urlObj.protocol == "http:"
-              || urlObj.protocol == "https:"
-              || urlObj.protocol == "magnet:")) {
+        if (!(urlObj.protocol == "http:" || urlObj.protocol == "https:")) {
           error(`The link uses a non-hypertext protocol, which is not allowed. `
               + `The URL begins with "${urlObj.protocol}" and may be malicious.`);
           return;
         }
 
-        // IMPORTANT NOTE: must use window.location.href instead of the (in my
-        // opinion more proper) window.location.replace. If you use replace, it
-        // causes Chrome to change the icon of a bookmarked link to update it to
-        // the unlocked destination. This is dangerous information leakage.
+        // IMPORTANT NOTE: must use window.location.href instead of window.location.replace
+        // to avoid Chrome updating bookmark favicons to the unlocked destination.
         window.location.href = url;
       } catch {
         error("A corrupted URL was encrypted. Cannot redirect.");
-        console.log(url);
         return;
       }
     });

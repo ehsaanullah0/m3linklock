@@ -44,14 +44,14 @@ function validateInputs() {
     return false;
   }
 
-  // Check for non-HTTP protocols; blocks them to prevent XSS attacks. Also
-  // allow magnet links for password-protected torrents.
-  if (!(urlObj.protocol == "http:"
-        || urlObj.protocol == "https:"
-        || urlObj.protocol == "magnet:")) {
-    url.setCustomValidity("The link uses a non-hypertext protocol, which is "
-        + "not allowed. The URL begins with " + urlObj.protocol + " and may be "
-        + "malicious.");
+  // Check for non-HTTP protocols and control characters
+  if (/[\x00-\x1f\x7f]/.test(url.value)) {
+    url.setCustomValidity("The URL contains invalid control characters.");
+    url.reportValidity();
+    return false;
+  }
+  if (!(urlObj.protocol == "http:" || urlObj.protocol == "https:")) {
+    url.setCustomValidity("Only http:// and https:// URLs are allowed.");
     url.reportValidity();
     return false;
   }
@@ -62,31 +62,26 @@ function validateInputs() {
 
 // Perform encryption based on parameters, and return a base64-encoded JSON
 // object containing all of the relevant data for use in the URL fragment.
-async function generateFragment(url, passwd, hint, useRandomSalt, useRandomIv) {
+async function generateFragment(url, passwd, hint) {
   const api = apiVersions[LATEST_API_VERSION];
-
-  const salt = useRandomSalt ? await api.randomSalt() : null;
-  const iv = useRandomIv ? await api.randomIv() : null;
-  const encrypted = await api.encrypt(url, passwd, salt, iv);
+  const salt = await api.randomSalt();
+  const iv = await api.randomIv();
+  const iterations = api.iterations;
+  const encrypted = await api.encrypt(url, passwd, salt, iv, iterations);
   const output = {
     v: LATEST_API_VERSION,
-    e: b64.binaryToBase64(new Uint8Array(encrypted))
-  }
+    alg: api.alg,
+    kdf: api.kdf,
+    iter: iterations,
+    s: b64.binaryToBase64(salt),
+    i: b64.binaryToBase64(iv),
+    e: b64.binaryToBase64(new Uint8Array(encrypted)),
+  };
 
-  // Add the hint if there is one
   if (hint != "") {
     output["h"] = hint;
   }
 
-  // Add the salt and/or initialization vector if randomly generated
-  if (useRandomSalt) {
-    output["s"] = b64.binaryToBase64(salt);
-  }
-  if (useRandomIv) {
-    output["i"] = b64.binaryToBase64(iv);
-  }
-
-  // Return the base64-encoded output
   return b64.encode(JSON.stringify(output));
 }
 
@@ -114,13 +109,9 @@ async function onEncrypt() {
 
   // Initialize values for encryption
   const url = document.querySelector("#url").value;
-  const useRandomIv = document.querySelector("#iv").checked;
-  const useRandomSalt = document.querySelector("#salt").checked;
+  const hint = document.querySelector("#hint").value;
 
-  const hint = document.querySelector("#hint").value
-
-  const encrypted = await generateFragment(url, password, hint, useRandomSalt,
-      useRandomIv);
+  const encrypted = await generateFragment(url, password, hint);
   const output = new URL(`../#${encrypted}`, window.location.href).href;
 
   document.querySelector("#output").value = output;
