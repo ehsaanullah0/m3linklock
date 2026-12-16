@@ -111,21 +111,27 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Top App Bar */
-.m3-topbar {
+/* Floating Pill-Shaped Frosted Translucent Top App Bar */
+.m3-topbar-wrap {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 50;
-  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding: 0 16px;
+}
+
+.m3-topbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+  box-shadow: var(--md-elevation-2);
 }
 
 .m3-topbar-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 12px 20px;
+  padding: 8px 14px 8px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -133,26 +139,30 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.m3-brand {
-  display: flex;
+.m3-dev-chip {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--md-sys-color-on-surface);
-  text-decoration: none;
-}
-
-.m3-brand:hover {
-  text-decoration: none;
-}
-
-.m3-brand-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 9999px;
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
-  display: grid;
-  place-items: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.18s ease;
+}
+
+.m3-dev-chip:hover {
+  filter: brightness(0.97);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.m3-dev-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 2px solid var(--md-sys-color-primary);
   flex-shrink: 0;
 }
 
@@ -163,15 +173,15 @@ a:hover {
 }
 
 .m3-brand-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .m3-brand-sub {
-  font-size: 0.75rem;
-  color: var(--md-sys-color-on-surface-variant);
-  font-weight: 500;
+  font-size: 0.72rem;
+  opacity: 0.85;
+  font-weight: 600;
 }
 
 .m3-nav-actions {
@@ -185,12 +195,26 @@ a:hover {
 .m3-main {
   flex: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 28px 16px 48px;
+  padding: 24px 20px 48px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.m3-desktop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .m3-desktop-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+  }
 }
 
 /* Hero / Mode Header */
