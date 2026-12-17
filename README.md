@@ -31,3 +31,49 @@ or signups.
   - Anyone with a generated link can attempt offline password guesses against its ciphertext, salt, IV, and public parameters. Use a long, unique password or passphrase.
   - Browser history, clipboard contents, screenshots, and shared messages can expose encrypted links.
   - GitHub Pages does not support custom HTTP response headers (`X-Frame-Options`, `X-Content-Type-Options`, HTTP `Content-Security-Policy`); meta-tag CSP and `Referrer-Policy: no-referrer` are configured in HTML.
+
+---
+
+## THE ORIGINAL SOURCE
+THIS PRIJECT COME FROM THE ORIGINAL LINK-LOCK BY JSTRIB BUT THAT HAS VERY BASIC INPUT ENCRYPTION AND DECRYPTION PAGE DESIGN SO I MAKE THIS IN MATERIAL EXPRESSIVE DESIGN
+
+<p align="center">
+  <a href="https://ehsaan.odoo.com/support">
+    <img src="assets/reademe/light/btn-support-ehsaanplay.svg" alt="Support the EHSAAN PLAY project" height="68">
+  </a>
+</p>
+
+ <div align="center">
+
+## MORE FROM EHSAAN
+
+
+<p align="center">
+  <a href="https://instagram.com/csehsaan">
+    <img src="https://img.shields.io/badge/INSTAGRAM-D3D3D3?style=for-the-badge&logo=instagram&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://facebook.com/csehsaan">
+    <img src="https://img.shields.io/badge/FACEBOOK-D3D3D3?style=for-the-badge&logo=facebook&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://x.com/csehsaan">
+    <img src="https://img.shields.io/badge/X_TWITTER-D3D3D3?style=for-the-badge&logo=x&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://youtube.com/@csehsaan">
+    <img src="https://img.shields.io/badge/YOUTUBE-D3D3D3?style=for-the-badge&logo=youtube&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+</p>
+
+[EHSAAN PLAY](https://ehsaanplay.ai.studio)
+[EHSAAN QR](https://ehsaanqr.ai.studio) |
+[EHSAAN FLOW](https://ehsaanflow.ai.studio) |
+[EHSAAAN COMPRESS](https://ehsaancompress.ai.studio) |
+
+---
+
+<div align="center">
+This app is made by using different ai models and my creativity.
+</div>
+
+<div align="center">
+ <sub>Built with ❤️ for every privacy lover</sub>
+ </div>
