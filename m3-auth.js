@@ -230,16 +230,23 @@
     setMode(opts.defaultMode || "pin");
   };
 
-  // --- Responsive Nav Placement (below Hero or Card on mobile/tablet, inside Topbar on desktop) ---
+  // --- Responsive Nav Placement (below Hero or above Unlock Card on mobile/tablet, inside Topbar on desktop) ---
   function relocateNav() {
     const nav = document.querySelector(".m3-nav-actions");
     const topbarWrap = document.querySelector(".m3-topbar-wrap");
-    const anchor = document.querySelector(".m3-hero") || document.querySelector(".m3-main .m3-card");
-    if (!nav || !topbarWrap || !anchor) return;
+    const hero = document.querySelector(".m3-hero");
+    const card = document.querySelector(".m3-main .m3-card");
+    if (!nav || !topbarWrap || (!hero && !card)) return;
 
     if (window.innerWidth <= 859) {
-      if (anchor.nextElementSibling !== nav) {
-        anchor.insertAdjacentElement("afterend", nav);
+      if (hero) {
+        if (hero.nextElementSibling !== nav) {
+          hero.insertAdjacentElement("afterend", nav);
+        }
+      } else if (card) {
+        if (card.previousElementSibling !== nav) {
+          card.insertAdjacentElement("beforebegin", nav);
+        }
       }
     } else {
       if (nav.parentElement !== topbarWrap) {
