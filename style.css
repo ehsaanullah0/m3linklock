@@ -763,6 +763,11 @@ a:hover {
     padding: 16px 16px 24px;
     gap: 16px;
   }
+
+  .m3-main > .form {
+    flex-direction: column;
+    gap: 16px;
+  }
 }
 
 @media (max-width: 560px) {
