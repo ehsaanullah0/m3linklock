@@ -688,14 +688,16 @@ a:hover {
 
 /* Hint Banner */
 .m3-hint-pill {
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  text-align: center;
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
   padding: 8px 14px;
   border-radius: 14px;
   font-size: 0.92rem;
   font-weight: 500;
-  margin-bottom: 14px;
 }
 
 .m3-hint-pill:empty {
