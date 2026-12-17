@@ -227,7 +227,7 @@
     }
 
     window.setM3AuthMode = setMode;
-    setMode(opts.defaultMode || "pin");
+    setMode(opts.defaultMode || window.__m3InitialAuthMode || "pin");
   };
 
   // --- Responsive Nav Placement (below Hero or above Unlock Card on mobile/tablet, inside Topbar on desktop) ---

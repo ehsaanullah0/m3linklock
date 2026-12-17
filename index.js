@@ -84,8 +84,11 @@ function main() {
       hint = params["h"];
       document.querySelector("#hint").innerText = "Hint: " + hint;
     }
-    if ("m" in params && ["password", "pin", "pattern"].includes(params["m"]) && typeof window.setM3AuthMode === "function") {
-      window.setM3AuthMode(params["m"]);
+    if ("m" in params && ["password", "pin", "pattern"].includes(params["m"])) {
+      window.__m3InitialAuthMode = params["m"];
+      if (typeof window.setM3AuthMode === "function") {
+        window.setM3AuthMode(params["m"]);
+      }
     }
 
     const unlockButton = document.querySelector("#unlockbutton");
