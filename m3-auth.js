@@ -60,6 +60,7 @@
 
     function setMode(nextMode) {
       mode = nextMode;
+      root.dataset.activeMode = mode;
       segBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
       Object.keys(panels).forEach((k) => {
         if (panels[k]) panels[k].style.display = k === mode ? "block" : "none";
@@ -203,7 +204,8 @@
       });
     }
 
-    setMode("pin");
+    window.setM3AuthMode = setMode;
+    setMode(opts.defaultMode || "pin");
   };
 
   // --- Responsive Nav Placement (below Hero on mobile/tablet, inside Topbar on desktop) ---

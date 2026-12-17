@@ -68,11 +68,14 @@ async function generateFragment(url, passwd, hint) {
   const iv = await api.randomIv();
   const iterations = api.iterations;
   const encrypted = await api.encrypt(url, passwd, salt, iv, iterations);
+  const authPicker = document.getElementById("auth-picker");
+  const authMode = authPicker && authPicker.dataset.activeMode ? authPicker.dataset.activeMode : "pin";
   const output = {
     v: LATEST_API_VERSION,
     alg: api.alg,
     kdf: api.kdf,
     iter: iterations,
+    m: authMode,
     s: b64.binaryToBase64(salt),
     i: b64.binaryToBase64(iv),
     e: b64.binaryToBase64(new Uint8Array(encrypted)),
