@@ -62,13 +62,12 @@ function validateInputs() {
 
 // Perform encryption based on parameters, and return a base64-encoded JSON
 // object containing all of the relevant data for use in the URL fragment.
-async function generateFragment(url, passwd, hint, expiryMs) {
+async function generateFragment(url, passwd, hint) {
   const api = apiVersions[LATEST_API_VERSION];
   const salt = await api.randomSalt();
   const iv = await api.randomIv();
   const iterations = api.iterations;
-  const plaintext = expiryMs ? JSON.stringify({ u: url, exp: expiryMs }) : url;
-  const encrypted = await api.encrypt(plaintext, passwd, salt, iv, iterations);
+  const encrypted = await api.encrypt(url, passwd, salt, iv, iterations);
   const authPicker = document.getElementById("auth-picker");
   const authMode = authPicker && authPicker.dataset.activeMode ? authPicker.dataset.activeMode : "pin";
   const output = {
@@ -114,19 +113,8 @@ async function onEncrypt() {
   // Initialize values for encryption
   const url = document.querySelector("#url").value;
   const hint = document.querySelector("#hint").value;
-  const expiryInput = document.querySelector("#expiry");
-  let expiryMs = null;
-  if (expiryInput && expiryInput.value) {
-    expiryMs = Date.parse(expiryInput.value);
-    if (Number.isNaN(expiryMs) || expiryMs <= Date.now()) {
-      expiryInput.setCustomValidity("Please choose a future expiry date and time.");
-      expiryInput.reportValidity();
-      return;
-    }
-    expiryInput.setCustomValidity("");
-  }
 
-  const encrypted = await generateFragment(url, password, hint, expiryMs);
+  const encrypted = await generateFragment(url, password, hint);
   const output = new URL(`../#${encrypted}`, window.location.href).href;
 
   document.querySelector("#output").value = output;
