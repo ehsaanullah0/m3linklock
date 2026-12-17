@@ -605,8 +605,8 @@ a:hover {
 }
 
 .m3-pattern-dot {
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background-color: var(--md-sys-color-outline);
   position: relative;
@@ -616,8 +616,8 @@ a:hover {
 
 .m3-pattern-dot.active {
   background-color: var(--md-sys-color-primary);
-  transform: scale(1.35);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
 }
 
 .m3-pattern-status {
