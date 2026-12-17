@@ -117,6 +117,16 @@ function main() {
       }
 
       try {
+        if (url.startsWith("{")) {
+          const inner = JSON.parse(url);
+          if (inner && typeof inner === "object" && typeof inner.u === "string") {
+            if (typeof inner.exp === "number" && Date.now() > inner.exp) {
+              error("This link has expired and is no longer usable.");
+              return;
+            }
+            url = inner.u;
+          }
+        }
         if (/[\x00-\x1f\x7f]/.test(url)) {
           error("The decrypted URL contains invalid control characters.");
           return;
