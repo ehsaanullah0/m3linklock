@@ -493,24 +493,29 @@ a:hover {
 
 /* Native Android PIN Pad */
 .m3-pin-display {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
-  min-height: 44px;
-  padding: 8px 16px;
+  min-height: 48px;
+  padding: 8px 46px 8px 16px;
   margin-bottom: 14px;
   background-color: var(--md-sys-color-surface-container-highest);
   border-radius: 16px;
   font-size: 1.1rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
 }
 
-.m3-pin-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 9999px;
-  background-color: var(--md-sys-color-primary);
+.m3-pin-shape {
+  width: 14px;
+  height: 14px;
+  color: var(--md-sys-color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   animation: popIn 0.15s ease;
 }
 
