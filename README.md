@@ -39,7 +39,7 @@ THIS PRIJECT COME FROM THE ORIGINAL LINK-LOCK BY JSTRIB BUT THAT HAS VERY BASIC 
 
 <p align="center">
   <a href="https://ehsaan.odoo.com/support">
-    <img src="assets/reademe/light/btn-support-ehsaanplay.svg" alt="Support the EHSAAN PLAY project" height="68">
+    <img height="68" alt="btn-support-ehsaanplay" src="https://github.com/user-attachments/assets/6cb0098c-350c-4da9-93e0-01b3f881f488" />
   </a>
 </p>
 
@@ -63,10 +63,10 @@ THIS PRIJECT COME FROM THE ORIGINAL LINK-LOCK BY JSTRIB BUT THAT HAS VERY BASIC 
   </a>
 </p>
 
-[EHSAAN PLAY](https://ehsaanplay.ai.studio)
+[EHSAAAN PLAY](https://ehsaanplay.ai.studio)
 [EHSAAN QR](https://ehsaanqr.ai.studio) |
 [EHSAAN FLOW](https://ehsaanflow.ai.studio) |
-[EHSAAAN COMPRESS](https://ehsaancompress.ai.studio) |
+[EHSAAN COLOUR](https://ehsaancolour.ai.studio)
 
 ---
 
@@ -75,5 +75,5 @@ This app is made by using different ai models and my creativity.
 </div>
 
 <div align="center">
- <sub>Built with ❤️ for every privacy lover</sub>
+ <sub>Built with ❤️ for every simplicity lover</sub>
  </div>
